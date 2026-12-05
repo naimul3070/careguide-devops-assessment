@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   test:
-    name: Lint and Unit Tests
+    name: Lint, Test and Security Scan
     runs-on: ubuntu-latest
 
     steps:
@@ -42,8 +42,25 @@ jobs:
             --cov-report=term-missing \
             --cov-fail-under=90 \
             -v
+
       - name: Lint Dockerfile with Hadolint
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: Dockerfile
           failure-threshold: warning
+
+      - name: Build Docker image for scanning
+        run: |
+          docker build \
+            --tag careguide-api:${{ github.sha }} \
+            .
+
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: careguide-api:${{ github.sha }}
+          format: table
+          severity: CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
