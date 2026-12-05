@@ -1,0 +1,55 @@
+groups:
+  - name: careguide-alerts
+    rules:
+      - alert: CareGuideApplicationDown
+        expr: up{job="careguide-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Care Guide API is down"
+          description: "Prometheus cannot scrape the Care Guide API."
+
+      - alert: CareGuideHighErrorRate
+        expr: |
+          (
+            sum(rate(careguide_http_requests_total{status=~"5.."}[5m])) or vector(0)
+          )
+          /
+          clamp_min(sum(rate(careguide_http_requests_total[5m])), 0.001)
+          > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Care Guide API has a high HTTP 5xx error rate"
+          description: "More than 5% of application requests are returning HTTP 5xx."
+
+      - alert: CareGuideDiskUsageHigh
+        expr: |
+          (
+            1 -
+            node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}
+            /
+            node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}
+          ) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Application server disk usage is above 80%"
+          description: "Root filesystem usage on the application server has exceeded 80%."
+
+      - alert: CareGuideContainerMemoryHigh
+        expr: |
+          (
+            container_memory_usage_bytes{name="careguide-api"}
+            /
+            container_spec_memory_limit_bytes{name="careguide-api"}
+          ) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Care Guide container memory usage is high"
+          description: "Care Guide container memory usage has exceeded 80% of its configured limit."
