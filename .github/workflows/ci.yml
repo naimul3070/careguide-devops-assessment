@@ -38,7 +38,7 @@ jobs:
 
       - name: Run unit tests with coverage
         run: |
-          pytest \
+          python -m pytest \
             --cov=app \
             --cov-report=term-missing \
             --cov-fail-under=90 \
