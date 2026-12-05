@@ -1,0 +1,66 @@
+---
+- name: Configure domain-based Nginx virtual hosts
+  hosts: nginx_servers
+  become: true
+  vars:
+    site_map:
+      localhost:
+        domain: assessment.naimul.cloud
+      vm2:
+        domain: careguide.naimul.cloud
+        upstream: http://192.168.12.30:8080
+      vm3:
+        domain: grafana.naimul.cloud
+        upstream: http://192.168.12.31:3000
+    site_domain: "{{ site_map[inventory_hostname].domain }}"
+    upstream: "{{ site_map[inventory_hostname].upstream | default('' ) }}"
+  tasks:
+    - name: Create ACME challenge directory
+      ansible.builtin.file:
+        path: /var/www/letsencrypt/.well-known/acme-challenge
+        state: directory
+        mode: "0755"
+    - name: Create assessment web root
+      ansible.builtin.file:
+        path: /var/www/assessment
+        state: directory
+        mode: "0755"
+      when: inventory_hostname == "localhost"
+    - name: Deploy examiner portal
+      ansible.builtin.copy:
+        src: ../../portal/index.html
+        dest: /var/www/assessment/index.html
+        owner: root
+        group: root
+        mode: "0644"
+      when: inventory_hostname == "localhost"
+    - name: Deploy examiner assessment guide
+      ansible.builtin.copy:
+        src: ../../portal/ASSESSMENT-STEPS.md
+        dest: /var/www/assessment/ASSESSMENT-STEPS.md
+        owner: root
+        group: root
+        mode: "0644"
+      when: inventory_hostname == "localhost"
+
+    - name: Remove default Nginx site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+    - name: Install domain virtual host
+      ansible.builtin.template:
+        src: ../templates/site.conf.j2
+        dest: /etc/nginx/sites-available/careguide-site.conf
+        mode: "0644"
+    - name: Enable domain virtual host
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/careguide-site.conf
+        dest: /etc/nginx/sites-enabled/careguide-site.conf
+        state: link
+    - name: Validate Nginx configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+    - name: Reload Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded

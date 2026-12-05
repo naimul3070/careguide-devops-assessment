@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care Guide | Examiner Control Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17243b;font-family:Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b50,#174b78);color:white;padding:34px 6%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-size:14px;letter-spacing:2px;color:#a9c9eb;font-weight:700}
+h1{font-size:32px;margin:13px 0 8px}.sub{color:#c4d8ed}
+main{max-width:1200px;margin:30px auto;padding:0 22px}
+.section{font-size:19px;margin:30px 0 15px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}
+.card{background:white;border:1px solid #e5eaf2;border-radius:14px;padding:22px;box-shadow:0 5px 18px #193b6010}
+.card h3{margin:8px 0;color:#183c65}.card p{color:#687991;font-size:14px;line-height:1.6}
+.tag{font-size:11px;background:#eaf2fc;color:#20558a;padding:6px 10px;border-radius:20px;font-weight:700}
+.btn{display:inline-block;margin-top:10px;background:#174b78;color:white;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700}
+.btn:hover{background:#23699f}.secondary{background:#eaf2fc;color:#174b78}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
+th,td{padding:15px;text-align:left;border-bottom:1px solid #edf0f5;font-size:13px}
+th{background:#eaf1f9;color:#29496b}
+.ip{font-family:monospace;color:#17558b;font-weight:700}
+.steps{display:flex;gap:15px;align-items:center}.num{background:#eaf2fc;color:#174b78;border-radius:9px;padding:9px 13px;font-weight:800}
+footer{text-align:center;padding:30px;color:#8290a4;font-size:12px}
+@media(max-width:600px){h1{font-size:25px}header{padding:27px 22px}td,th{padding:10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">CARE GUIDE / DEVOPS ASSESSMENT</div><h1>Examiner Control Center</h1><div class="sub">Application • Infrastructure • Monitoring • Automation</div></div><span class="tag">EXAMINER ACCESS PORTAL</span></div></header>
+<main>
+<div class="grid">
+<div class="card"><span class="tag">APPLICATION</span><h3>Care Guide API</h3><p>Access the deployed FastAPI application and verify service health and metrics.</p><a class="btn" href="https://careguide.naimul.cloud/">Open API ↗</a> <a class="btn secondary" href="https://careguide.naimul.cloud/health">Health Check</a></div>
+<div class="card"><span class="tag">OBSERVABILITY</span><h3>Grafana Monitoring</h3><p>Review application, infrastructure and container dashboards.</p><a class="btn" href="https://grafana.naimul.cloud/">Open Grafana ↗</a></div>
+<div class="card"><span class="tag">SOURCE CODE</span><h3>GitHub Repository</h3><p>Review application source, CI/CD workflows, infrastructure code and deployment manifests.</p><a class="btn" href="https://github.com/naimul3070/careguide-devops-assessment">View Repository ↗</a></div>
+<div class="card"><span class="tag">DOCUMENTATION</span><h3>Assessment Guide</h3><p>Follow the step-by-step examiner instructions to review the complete assessment.</p><a class="btn" href="/ASSESSMENT-STEPS.md">Open Assessment Steps ↗</a></div>
+</div>
+<div class="section">Infrastructure Overview</div>
+<div class="grid">
+<div class="card"><span class="tag">VM 01 · CONTROL</span><h3>Control Server</h3><p>Terraform, Ansible, Docker, Kubernetes, Helm and CI/CD tools.</p><p>Public IP<br><span class="ip">118.179.157.123</span></p><p>SSH: <code>ssh ubuntu@118.179.157.123</code></p></div>
+<div class="card"><span class="tag">VM 02 · APPLICATION</span><h3>Application Server</h3><p>FastAPI, Docker, Node Exporter and cAdvisor.</p><p>Public IP<br><span class="ip">118.179.157.125</span></p><p>SSH: <code>ssh ubuntu@118.179.157.125</code></p></div>
+<div class="card"><span class="tag">VM 03 · MONITORING</span><h3>Monitoring Server</h3><p>Prometheus, Grafana, Loki and centralized observability.</p><p>Public IP<br><span class="ip">118.179.157.127</span></p><p>SSH: <code>ssh ubuntu@118.179.157.127</code></p></div>
+</div>
+<div class="section">Monitoring Components</div>
+<div class="grid">
+<div class="card"><h3>Prometheus</h3><p>Metrics collection and target monitoring. Access through the configured internal monitoring environment.</p><span class="tag">PRIVATE SERVICE</span></div>
+<div class="card"><h3>Loki</h3><p>Centralized log aggregation. Explore application logs through Grafana.</p><span class="tag">PRIVATE SERVICE</span></div>
+<div class="card"><h3>Container Monitoring</h3><p>Review Docker container metrics and host resource utilization.</p><span class="tag">NODE EXPORTER · cADVISOR</span></div>
+</div>
+<div class="section">Assessment Review Path</div>
+<div class="card"><div class="steps"><span class="num">01</span><div><b>Application</b><p>Verify API endpoints and health checks.</p></div></div><div class="steps"><span class="num">02</span><div><b>Monitoring</b><p>Review Grafana dashboards, Prometheus metrics and Loki logs.</p></div></div><div class="steps"><span class="num">03</span><div><b>Infrastructure</b><p>Inspect all three Ubuntu servers and their deployed components.</p></div></div><div class="steps"><span class="num">04</span><div><b>Automation & Source</b><p>Review GitHub Actions, Terraform, Ansible and Kubernetes.</p></div></div><a class="btn" href="/ASSESSMENT-STEPS.md">Read Complete Assessment Guide ↗</a></div>
+</main>
+<footer>Care Guide DevOps Assessment · Examiner Control Center · 2026</footer>
+</body></html>
